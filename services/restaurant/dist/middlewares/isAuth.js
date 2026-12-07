@@ -27,3 +27,13 @@ export const isAuth = async (req, res, next) => {
         res.status(500).json({ message: "Please Login - JWT Token Error" });
     }
 };
+export const isSeller = async (req, res, next) => {
+    const user = req.user;
+    if (user && user.role !== "seller") {
+        res.status(401).json({
+            message: "You are not a seller",
+        });
+        return;
+    }
+    next();
+};
