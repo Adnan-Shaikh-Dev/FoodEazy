@@ -9,6 +9,10 @@ import Navbar from "./components/navbar";
 import Account from "./pages/Account";
 import { useAppData } from "./context/AppContext";
 import Restaurant from "./pages/Restaurant";
+import RestaurantPage from "./pages/RestaurantPage";
+import Cart from "./pages/Cart";
+import Addresses from "./pages/Addresses";
+import Checkout from "./pages/Checkout";
 const App = () => {
   const { user } = useAppData();
 
@@ -27,6 +31,10 @@ const App = () => {
             <Route path="/" element={<Home />} />
             <Route path="/select-role" element={<SelectRole />} />
             <Route path="/account" element={<Account />} />
+            <Route path="/restaurant/:id" element={<RestaurantPage />} />
+            <Route path="/cart" element={<Cart />} />
+            <Route path="/address" element={<Addresses />} />
+            <Route path="/checkout" element={<Checkout />} />
           </Route>
           <Route />
         </Routes>
