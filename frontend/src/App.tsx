@@ -13,6 +13,7 @@ import RestaurantPage from "./pages/RestaurantPage";
 import Cart from "./pages/Cart";
 import Addresses from "./pages/Addresses";
 import Checkout from "./pages/Checkout";
+import PaymentSuccess from "./pages/PaymentSuccess";
 const App = () => {
   const { user } = useAppData();
 
@@ -35,6 +36,10 @@ const App = () => {
             <Route path="/cart" element={<Cart />} />
             <Route path="/address" element={<Addresses />} />
             <Route path="/checkout" element={<Checkout />} />
+            <Route
+              path="/paymentsuccess/:paymentId"
+              element={<PaymentSuccess />}
+            />
           </Route>
           <Route />
         </Routes>

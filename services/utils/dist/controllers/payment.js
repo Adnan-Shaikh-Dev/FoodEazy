@@ -4,7 +4,7 @@ import { verifyRazorpaySignature } from "../config/verifyRazorpay.js";
 import { publishPaymentSuccess } from "../config/payment.producer.js";
 export const createRazorpayOrder = async (req, res) => {
     const { orderId } = req.body;
-    const { data } = await axios.get(`${process.env.RESTAURANT_SERVICE}/api/payment/${orderId}`, {
+    const { data } = await axios.get(`${process.env.RESTAURANT_SERVICE}/api/order/payment/${orderId}`, {
         headers: {
             "x-internal-key": process.env.INTERNAL_SERVICE_KEY,
         },
@@ -16,7 +16,7 @@ export const createRazorpayOrder = async (req, res) => {
     });
     res.json({
         razorpayOrderId: razorpayOrder.id,
-        key: process.env.RAZORPAY_KEY_SECRET,
+        key: process.env.RAZORPAY_KEY_ID,
     });
 };
 export const verifyRazorpayPayment = async (req, res) => {
