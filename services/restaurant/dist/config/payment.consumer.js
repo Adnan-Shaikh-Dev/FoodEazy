@@ -1,3 +1,4 @@
+import axios from "axios";
 import Order from "../models/Order.js";
 import { getChannel } from "./rabbitmq.js";
 export const startPaymentConsumer = async () => {
@@ -25,6 +26,13 @@ export const startPaymentConsumer = async () => {
             }
             console.log("🐇 Order Placed: ", order._id);
             // socket work here
+            await axios.post(`${process.env.REALTIME_SERVICE}/api/internal/emit`, {
+                event: "order:new",
+                room: `restaurant:${order.restaurantId}`,
+                payload: {
+                    orderId: order._id,
+                },
+            });
             channel.ack(msg);
         }
         catch (error) {
